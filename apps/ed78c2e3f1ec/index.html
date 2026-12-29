@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>가입 없이 한 번에, 사진 압축 도구 비교</title>
+<style>
+:root{--brand:#2156ce;--wash:#d3e5ff;--ink:#1b1c22;--dim:#575963;--bg:#f5f5f8;--card:#fff;--edge:#dedee5;--on:#fff}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+main{width:min(1080px,91%);margin:0 auto;padding:32px 0}
+header,.row,.buttons,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px;color:var(--dim);justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.04em;color:var(--ink);font-size:19px}
+.logo{display:flex;gap:3px;transform:skew(-16deg);padding:0 3px}.logo i{background:var(--brand);width:6px;height:23px;border-radius:5px}.logo i:nth-child(2){opacity:.69}.logo i:last-child{opacity:.4}
+.layout{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:24px;margin:32px 0}
+.intro,form,.summary{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.intro{background:linear-gradient(140deg,var(--card),var(--wash));overflow:hidden;position:relative}
+h1{margin:0;font-size:clamp(31px,4vw,49px);letter-spacing:-.06em;line-height:1.18;text-wrap:balance}
+p{color:var(--dim);margin:12px 0 0}.intro p{color:var(--ink);font-size:17px}
+.art{display:block;width:calc(100% + 80px);height:145px;margin:15px -40px -42px;color:var(--brand)}
+h2{font-size:22px;margin:0;letter-spacing:-.045em}
+form{align-self:start;box-shadow:0 8px 30px #00000005}
+.item{padding:17px 0;display:block;border-bottom:1px solid var(--edge)}
+label.item{cursor:pointer;display:flex;gap:13px;align-items:center;min-height:58px;font-weight:530}
+input,select,button{font:inherit;color:inherit;accent-color:var(--brand);min-height:46px}
+input[type=checkbox]{flex:none;height:24px;width:24px;min-height:24px;margin:0;cursor:pointer}
+input[type=number],select{width:100%;border:1px solid var(--edge);border-radius:13px;background:var(--bg);padding:10px 13px;margin-top:7px}
+.row{align-items:start;margin-top:10px}.row label{flex:1;min-width:80px}
+button{border:none;border-radius:25px;padding:11px 20px;font-weight:600;cursor:pointer;background:var(--bg)}
+button[type=submit]{background:var(--brand);color:var(--on);flex:1}
+button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.buttons{margin-top:24px}.summary{margin-top:18px}.summary:has(output:empty){display:none}
+output{display:block;font-size:25px;font-weight:650;line-height:1.35;margin-top:12px;color:var(--brand);letter-spacing:-.04em}
+li{padding:6px 0}ol{padding-left:24px;margin-bottom:0}
+small{display:block;color:var(--dim);font-size:14px;margin-top:5px}
+@media(prefers-color-scheme:dark){:root{--ink:#f6f6fa;--dim:#c6c6ce;--card:#202023;--bg:#121215;--edge:#474750;--brand:#d3e5ff;--wash:#2156ce;--on:#17171c;color-scheme:dark}.intro{background:linear-gradient(155deg,var(--card) 30%,var(--wash))}}
+@media(max-width:760px){main{padding:18px 0}.layout{display:flex;flex-direction:column;gap:16px;margin:20px 0}.art{height:80px;margin-bottom:-25px}.left,form{width:100%}.intro,form,.summary{border-radius:22px}.buttons{gap:8px}button{padding:11px 14px}.summary{margin:0 0 16px}.intro p{font-size:16px}}
+</style></head>
+<body><main>
+<header><b class="brand"><span class="logo" aria-hidden=true><i></i><i></i><i></i></span>Idea Foundry</b><span id="category"></span></header>
+<div class="layout">
+<div class="left"><div class="intro"><h1>가입 없이 한 번에, 사진 압축 도구 비교</h1><p>같은 상품 사진으로 두 도구를 시험하고 항목별로 1~5점을 매겨 보세요. 중요도를 반영한 총점을 비교할 수 있어요.</p>
+<svg class="art" viewBox="0 0 500 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".2"/></linearGradient></defs><g id="waves" stroke="url(#ink)" fill="none" stroke-width="1.4"></g></svg>
+</div></div>
+<form id="tool"><h2 id="heading"></h2><small id="hint"></small><div id="fields"></div>
+<div class="buttons"><button type="submit">두 선택지 비교하기</button><button type="reset">초기화</button></div></form>
+</div>
+<section class="summary" tabindex="-1"><h2 id="label"></h2><output id="result" aria-live="polite"></output><ol id="steps"></ol></section>
+<footer>입력한 내용은 이 기기에서만 처리됩니다.<span>Idea Foundry · 실험 버전</span></footer>
+</main>
+<script>
+"use strict";
+const spec={"kind": "compare", "title": "가입 없이 한 번에, 사진 압축 도구 비교", "description": "같은 상품 사진으로 두 도구를 시험하고 항목별로 1~5점을 매겨 보세요. 중요도를 반영한 총점을 비교할 수 있어요.", "fields": [{"label": "가입·로그인 없이 저장", "action": "회원가입이나 로그인 없이 압축한 사진을 저장할 수 있으면 5점이에요.", "weight": 5}, {"label": "여러 장 동시 압축", "action": "상품 사진 10장을 한 번에 올려 모두 압축할 수 있으면 5점이에요.", "weight": 4}, {"label": "압축한 사진 일괄 다운로드", "action": "압축한 사진 10장을 다운로드 버튼 한 번으로 받을 수 있으면 5점이에요.", "weight": 5}], "left": "압축 도구 A", "right": "압축 도구 B"};
+const $=id=>document.getElementById(id), form=$('tool'), output=$('result'), steps=$('steps'), summary=output.parentElement;
+function add(parent,tag,text=''){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+for(let i=0;i<32;i++){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d','M -30 '+(75+i*3)+' C 120 '+(230-i*5)+' 265 '+(-170+i*12)+' 530 '+(110-i*2));
+ $('waves').append(p)
+}
+const mode=spec.kind, calc=mode==='calculator', check=mode==='checklist';
+$('category').textContent=calc?'계산기':check?'준비도 점검':'선택지 비교';
+$('heading').textContent=calc?'조건 입력':check?'완료한 항목을 선택하세요':'기준별 점수 입력';
+$('hint').textContent=calc?'기본값은 예시입니다. 실제 수치로 바꿔 주세요.':check?'선택하지 않은 항목으로 실행 계획을 만듭니다.':'각 항목을 1~5점으로 평가하세요. 중요도에 따라 가중 평균을 계산합니다.';
+spec.fields.forEach((f,i)=>{
+ const group=add($('fields'),check?'label':'div');group.className='item';
+ if(calc||check){
+  if(calc)add(group,'label',String.fromCharCode(97+i)+' · '+f.label+' ('+f.unit+')').htmlFor='field'+i;
+  const field=add(group,'input');field.id='field'+i;
+  if(check){field.type='checkbox';add(group,'span',f.label)}
+  else{Object.assign(field,{type:'number',min:0,max:1e12,step:'any',required:true,defaultValue:f.value})}
+ }else{
+  add(group,'strong',f.label+' · 중요도 '+f.weight);add(group,'small',f.action);
+  const row=add(group,'div');row.className='row';
+  [spec.left,spec.right].forEach((name,j)=>{
+   const select=add(add(row,'label',name),'select');select.id='field'+(i*2+j);
+   for(let n=1;n<=5;n++)select.add(new Option(n+'점',n,n===3,n===3))
+  })
+ }
+});
+if(calc)add($('fields'),'small','계산식  '+spec.formula);
+function evaluate(node){
+ if(typeof node==='number')return node;
+ if(typeof node==='string')return $('field'+(node.charCodeAt(0)-97)).valueAsNumber;
+ const [op,left,right]=node,a=evaluate(left),b=evaluate(right);
+ switch(op){case '+':return a+b;case '-':return a-b;case '*':return a*b;case '/':return a/b}
+}
+function clear(){output.textContent='';steps.replaceChildren()}
+form.onreset=clear;form.oninput=clear;
+form.onsubmit=e=>{
+ e.preventDefault();clear();
+ if(calc){
+  const n=evaluate(spec.tree);$('label').textContent=spec.result;
+  output.textContent=Number.isFinite(n)?n.toLocaleString('ko-KR',{maximumSignificantDigits:9})+' '+spec.unit:'나누는 값이 0인지 확인하세요.';
+ }else if(check){
+  const todo=spec.fields.filter((f,i)=>!$('field'+i).checked);
+  $('label').textContent='다음 실행 계획';
+  output.textContent=todo.length?(spec.fields.length-todo.length)+' / '+spec.fields.length+' 완료':'모든 항목을 완료했어요';
+  todo.forEach(f=>add(steps,'li',f.action))
+ }else{
+  const totals=[0,0];let sum=0;
+  spec.fields.forEach((f,i)=>{sum+=f.weight;totals.forEach((_,j)=>totals[j]+=f.weight*Number($('field'+(2*i+j)).value))});
+  $('label').textContent='가중 평균 비교';
+  output.textContent=totals[0]===totals[1]?'두 선택지가 동점이에요':(totals[0]>totals[1]?spec.left:spec.right)+' 우세';
+  [spec.left,spec.right].forEach((name,j)=>add(steps,'li',name+' · '+(totals[j]/sum).toFixed(2)+' / 5점'))
+ }
+ summary.focus({preventScroll:true});summary.scrollIntoView({block:'nearest'})
+};
+</script></body></html>
