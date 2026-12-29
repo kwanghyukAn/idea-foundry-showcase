@@ -1,0 +1,248 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src 'none'"><title>예약 사이틈</title><style>body{margin:0}iframe{width:100%;height:100dvh;border:none;display:block}</style><iframe title="웹 도구" sandbox="allow-scripts" referrerpolicy="no-referrer" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;예약 사이틈&lt;/title&gt;
+&lt;style&gt;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #f8f8ff;
+  background: radial-gradient(circle at top right, #e6e6fa 0%, #f8f8ff 100%);
+  margin: 0;
+  font-family: &#x27;Noto Sans KR&#x27;, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #333;
+}
+
+.container {
+  margin: 6vh auto;
+  width: min(92%, 640px);
+  padding: clamp(18px, 4vw, 42px);
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+h1::before {
+  content: &#x27;&#x27;;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 20px;
+  background: #00008b;
+}
+
+p {
+  margin: 10px 0;
+}
+
+textarea {
+  padding: 18px;
+  border-radius: 16px;
+  background: #f0f0f0;
+  border: none;
+  outline: none;
+  resize: none;
+  min-height: 150px;
+  font-size: 16px;
+}
+
+textarea:focus {
+  outline: 2px solid #00008b;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button.primary {
+  background: #00008b;
+  color: #fff;
+}
+
+button.secondary {
+  background: #e6e6fa;
+  color: #333;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#result {
+  background: #e6ffed;
+  color: #333;
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 16px;
+  margin-top: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#result:not(:empty) {
+  margin-top: 20px;
+}
+textarea {
+  width: 100%;
+  display: block;
+  background-color: white;
+  border: 1px lavender solid;
+  height: 160px;
+  margin-bottom: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, Oxygen, Ubuntu, Cantarell, &#x27;Open Sans&#x27;, &#x27;Helvetica Neue&#x27;, sans-serif;
+}
+
+button {
+  min-height: 48px;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, Oxygen, Ubuntu, Cantarell, &#x27;Open Sans&#x27;, &#x27;Helvetica Neue&#x27;, sans-serif;
+}
+
+#run {
+  width: 62%;
+  background-color: #3944cd;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, Oxygen, Ubuntu, Cantarell, &#x27;Open Sans&#x27;, &#x27;Helvetica Neue&#x27;, sans-serif;
+}
+
+#reset {
+  width: 32%;
+  background-color: #87CEEB;
+  color: #00008B;
+  border: none;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, Oxygen, Ubuntu, Cantarell, &#x27;Open Sans&#x27;, &#x27;Helvetica Neue&#x27;, sans-serif;
+}
+
+h1::before { display: none !important; }
+#result:empty { display: none; }
+#result { font-size: 17px; }
+p { word-break: keep-all; margin-bottom: 22px; color: #505b73; }
+#reset { background: #eeefff; color: #323d91; }
+#run, #reset { border-radius: 14px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;container&quot;&gt;
+  &lt;h1&gt;예약 사이틈&lt;/h1&gt;
+  &lt;p&gt;하루 예약 메모를 붙여 넣으면 시간이 겹치는 손님을 모두 찾아주는 오프라인 도구.&lt;/p&gt;
+  &lt;textarea id=&quot;input&quot; placeholder=&quot;HH:MM-HH:MM 이름&quot;&gt;&lt;/textarea&gt;
+  &lt;button id=&quot;run&quot;&gt;겹침 검사&lt;/button&gt;
+  &lt;button id=&quot;reset&quot;&gt;초기화&lt;/button&gt;
+  &lt;div id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, function() {
+  const input = document.getElementById(&#x27;input&#x27;);
+  const run = document.getElementById(&#x27;run&#x27;);
+  const reset = document.getElementById(&#x27;reset&#x27;);
+  const result = document.getElementById(&#x27;result&#x27;);
+
+  run.addEventListener(&#x27;click&#x27;, function() {
+    result.textContent = &#x27;&#x27;;
+    const lines = input.value.split(&#x27;\n&#x27;).map(line =&gt; line.trim());
+    const errors = [];
+    const validReservations = [];
+
+    lines.forEach((line, index) =&gt; {
+      if (line === &#x27;&#x27;) return;
+const regex = /^(\d{2}:\d{2}-\d{2}:\d{2})\s+(.*)$/;
+const match = line.match(regex);
+if (!match) {
+  errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+  return;
+}
+const [timeRange, name] = match.slice(1);
+      const timeParts = timeRange.split(&#x27;-&#x27;);
+      if (timeParts.length !== 2) {
+        errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+        return;
+      }
+      const [start, end] = timeParts;
+      const startParts = start.split(&#x27;:&#x27;);
+      const endParts = end.split(&#x27;:&#x27;);
+      if (startParts.length !== 2 || endParts.length !== 2) {
+        errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+        return;
+      }
+      const startHour = parseInt(startParts[0], 10);
+      const startMinute = parseInt(startParts[1], 10);
+      const endHour = parseInt(endParts[0], 10);
+      const endMinute = parseInt(endParts[1], 10);
+      if (isNaN(startHour) || isNaN(startMinute) || isNaN(endHour) || isNaN(endMinute)) {
+        errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+        return;
+      }
+      if (startHour &lt; 0 || startHour &gt; 23 || endHour &lt; 0 || endHour &gt; 23) {
+        errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+        return;
+      }
+      if (startMinute &lt; 0 || startMinute &gt; 59 || endMinute &lt; 0 || endMinute &gt; 59) {
+        errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+        return;
+      }
+      if (endHour &lt; startHour || (endHour === startHour &amp;&amp; endMinute &lt;= startMinute)) {
+        errors.push(`${index + 1}행: 예약 형식 또는 시간이 잘못되었습니다.`);
+        return;
+      }
+      validReservations.push({ start: startHour * 60 + startMinute, end: endHour * 60 + endMinute, name });
+    });
+
+    if (errors.length &gt; 0) {
+      errors.forEach(error =&gt; result.textContent += error + &#x27;\n&#x27;);
+      return;
+    }
+
+    if (validReservations.length === 0) {
+      result.textContent = &#x27;예약을 입력해 주세요.&#x27;;
+      return;
+    }
+
+    let overlapCount = 0;
+    for (let i = 0; i &lt; validReservations.length; i++) {
+      for (let j = i + 1; j &lt; validReservations.length; j++) {
+        if (validReservations[i].end &gt; validReservations[j].start &amp;&amp; validReservations[j].end &gt; validReservations[i].start) {
+          overlapCount++;
+          result.textContent += `${validReservations[i].name} ↔ ${validReservations[j].name}\n`;
+        }
+      }
+    }
+
+    if (overlapCount === 0) {
+      result.textContent = &#x27;겹치는 예약이 없습니다.&#x27;;
+    } else {
+      result.textContent = `겹침 ${overlapCount}건\n` + result.textContent;
+    }
+  });
+
+  reset.addEventListener(&#x27;click&#x27;, function() {
+    input.value = &#x27;&#x27;;
+    result.textContent = &#x27;&#x27;;
+  });
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></html>
